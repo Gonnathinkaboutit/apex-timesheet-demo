@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Deltek Ajera — Manage &gt; Timesheets</title>
+  <meta name="description" content="Deltek Ajera Browser Timesheet Entry for Architecture, Engineering, and Land Surveying" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c2d48'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='18' font-weight='700' fill='%237cc6ee'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/ajera.css" />
+</head>
+<body>
+  <!-- ======================== Top Deltek Ajera Header ======================== -->
+  <header class="ajera-topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" id="nav-menu-btn" class="menu-toggle-btn" aria-label="Open Ajera menu" title="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="brand-lockup">
+        <span class="brand-deltek">Deltek</span>
+        <span class="brand-ajera">Ajera</span>
+      </div>
+
+      <nav class="topbar-breadcrumb" aria-label="Breadcrumb">
+        <span id="crumb-section">Manage</span>
+        <span>&rsaquo;</span>
+        <span id="crumb-page" class="crumb-current">Timesheets</span>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <span class="company-pill" id="company-name-label">Summit Design &amp; Survey Group</span>
+
+      <div class="user-menu-wrapper">
+        <button type="button" id="user-menu-btn" class="user-menu-btn" aria-haspopup="true" aria-expanded="false">
+          <span class="user-avatar" id="user-avatar-initials">JE</span>
+          <span id="user-display-name">Jordan Ellis, PE</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="user-dropdown" class="user-dropdown" role="menu">
+          <div class="user-dropdown-header">
+            <div class="user-dropdown-name" id="dd-user-name">Jordan Ellis, PE</div>
+            <div class="user-dropdown-role" id="dd-user-role">Senior Project Engineer &bull; Civil / Multi-Discipline</div>
+          </div>
+
+          <div class="user-dropdown-section">
+            <div class="user-dropdown-label">Switch Employee Session</div>
+            <div id="employee-switch-list"></div>
+          </div>
+
+          <div class="user-dropdown-section">
+            <div class="user-dropdown-label">Session Utilities</div>
+            <button type="button" class="user-dropdown-item" id="btn-export-csv-menu">Export Ajera Time Import (.csv)</button>
+            <button type="button" class="user-dropdown-item" id="btn-reset-current-week">Reset This Persona's Week</button>
+            <button type="button" class="user-dropdown-item danger-action" id="btn-reset-all">Reset All Personas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== Slide-Out Ajera Main Menu ======================== -->
+  <div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-label="Ajera Navigation">
+    <div class="nav-group-title">Manage</div>
+    <button type="button" class="nav-item active" data-view="timesheets">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      Timesheets
+    </button>
+    <button type="button" class="nav-item" data-view="projects">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+      </svg>
+      Projects &amp; Phases
+    </button>
+
+    <div class="nav-group-title">Reports &amp; Inquiries</div>
+    <button type="button" class="nav-item" data-view="compliance">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      Timesheet Status Inquiry
+    </button>
+
+    <div class="nav-drawer-footer">
+      Deltek Ajera 10.20 (Training Sandbox)<br />
+      Summit Design &amp; Survey Group
+    </div>
+  </aside>
+
+  <!-- ======================== Task Toolbar ======================== -->
+  <div class="task-toolbar" id="timesheets-toolbar">
+    <div class="task-toolbar-left">
+      <h1 class="task-title" id="main-page-title">Timesheets</h1>
+      <span class="period-label" id="active-period-label">Period: 12/14/2026 &ndash; 12/20/2026</span>
+      <span id="active-status-badge" class="status-badge status-in-progress">In Progress</span>
+      <span id="save-indicator" class="save-indicator">Saved</span>
+    </div>
+
+    <div class="task-toolbar-actions" id="timesheet-actions-group">
+      <button type="button" id="btn-copy-prev" class="btn" title="Copy project rows from previous week with 0.00 hours">Copy Previous</button>
+      <button type="button" id="btn-print" class="btn" title="Print timesheet">Print</button>
+      <button type="button" id="btn-save" class="btn btn-primary">Save</button>
+      <button type="button" id="btn-submit" class="btn btn-success">Submit</button>
+      <button type="button" id="btn-unsubmit" class="btn btn-danger-outline" style="display:none;">Unsubmit</button>
+    </div>
+  </div>
+
+  <!-- ======================== Main Workspace ======================== -->
+  <main class="ajera-workspace">
+    <!-- VIEW 1: MANAGE > TIMESHEETS -->
+    <section id="view-timesheets" class="view-panel active" aria-label="Timesheet Entry">
+      <!-- Left Pane: My Timesheets List -->
+      <aside class="left-pane" aria-label="My Timesheets">
+        <div class="pane-header">
+          <h2>My Timesheets</h2>
+          <button type="button" id="btn-new-timesheet" class="btn btn-primary btn-sm">+ New</button>
+        </div>
+
+        <div class="left-pane-filter">
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all" id="filter-all">All</button>
+            <button type="button" class="filter-tab" data-filter="open" id="filter-open">Open</button>
+          </div>
+          <span style="font-size: 11px; color: var(--text-muted);" id="ts-count-label">3 weeks</span>
+        </div>
+
+        <div id="timesheet-list" class="timesheet-list"></div>
+      </aside>
+
+      <!-- Right Pane: Totals + Project Time + Overhead + Hours Detail -->
+      <div class="right-pane">
+        <!-- Employee Timesheet Totals Bar -->
+        <div class="totals-strip" aria-label="Employee Timesheet Totals">
+          <div class="totals-meta">
+            <div>
+              <div class="totals-employee" id="totals-employee-name">Jordan Ellis, PE</div>
+              <div class="totals-sub" id="totals-employee-sub">Supervisor: Scott Henderson, PE &bull; Target: 40.00 hrs/wk</div>
+            </div>
+          </div>
+
+          <div class="totals-kpis">
+            <div class="kpi-cell">
+              <span class="kpi-label">Direct</span>
+              <span class="kpi-value" id="kpi-direct">0.00</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Overhead</span>
+              <span class="kpi-value" id="kpi-overhead">0.00</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Regular</span>
+              <span class="kpi-value" id="kpi-regular">0.00</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Overtime</span>
+              <span class="kpi-value" id="kpi-overtime">0.00</span>
+            </div>
+            <div class="kpi-cell" style="padding-left: 10px; border-left: 1px solid var(--border-color);">
+              <span class="kpi-label">Grand Total</span>
+              <span class="kpi-value grand-total target-short" id="kpi-grand-total">0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Grids Area -->
+        <div class="grids-scroll">
+          <div id="locked-banner" class="locked-banner" style="display:none;"></div>
+
+          <!-- Project Time (Direct Time) Grid -->
+          <div class="grid-card" id="project-time-card">
+            <div class="grid-card-header">
+              <div class="grid-card-title">
+                Project Time
+                <span class="grid-card-subtitle">Direct billable &amp; marketing phases &bull; Blue dot indicates billing notes required</span>
+              </div>
+              <button type="button" id="add-project-row-btn" class="btn btn-sm">+ Add Project Line</button>
+            </div>
+            <div class="ts-table-wrap">
+              <table class="ts-table" id="project-time-table">
+                <thead>
+                  <tr id="project-table-header-row"></tr>
+                </thead>
+                <tbody id="project-time-tbody"></tbody>
+                <tfoot>
+                  <tr id="project-time-tfoot-row"></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Overhead / Non-Project Time Grid -->
+          <div class="grid-card" id="overhead-time-card">
+            <div class="grid-card-header">
+              <div class="grid-card-title">
+                Overhead Time
+                <span class="grid-card-subtitle">Non-project, PTO, training &amp; equipment time</span>
+              </div>
+            </div>
+            <div class="ts-table-wrap">
+              <table class="ts-table" id="overhead-time-table">
+                <thead>
+                  <tr id="overhead-table-header-row"></tr>
+                </thead>
+                <tbody id="overhead-time-tbody"></tbody>
+                <tfoot>
+                  <tr id="overhead-time-tfoot-row"></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Hours Detail Panel (Authentic Ajera) -->
+        <section class="hours-detail-panel" id="hours-detail-panel" aria-label="Hours Detail">
+          <div class="hours-detail-header">
+            <div class="hours-detail-title">
+              Hours Detail
+              <span class="hours-detail-context" id="detail-context-label">Select any day cell to view or enter notes and overtime details</span>
+            </div>
+            <span id="detail-notes-status" style="font-size: 11.5px; color: var(--text-muted);"></span>
+          </div>
+
+          <div id="hours-detail-empty" class="hours-detail-empty">
+            Click a day cell in Project Time or Overhead Time above to edit Regular/Overtime hours, Employee Type, and Billing Notes.
+          </div>
+
+          <div id="hours-detail-form" class="hours-detail-body" style="display:none;">
+            <div class="detail-field">
+              <label for="detail-reg">Regular Hours</label>
+              <input type="text" id="detail-reg" class="detail-input" inputmode="decimal" placeholder="0.00" />
+            </div>
+
+            <div class="detail-field">
+              <label for="detail-ot">Overtime Hours</label>
+              <input type="text" id="detail-ot" class="detail-input" inputmode="decimal" placeholder="0.00" />
+            </div>
+
+            <div class="detail-field">
+              <label for="detail-emp-type">Employee Type</label>
+              <select id="detail-emp-type" class="detail-select"></select>
+            </div>
+
+            <div class="detail-field">
+              <label for="detail-notes">
+                <span>Timesheet / Billing Notes</span>
+                <span id="detail-notes-req-badge" class="req-star" style="display:none;">* Required</span>
+              </label>
+              <textarea id="detail-notes" class="detail-textarea" placeholder="Enter client-ready description of work performed..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MANAGE > PROJECTS & PHASES -->
+    <section id="view-projects" class="view-panel" aria-label="Projects and Phases">
+      <div class="inquiry-container">
+        <div class="grid-card">
+          <div class="grid-card-header">
+            <div class="grid-card-title">Active &amp; Recent Projects — Phase Status &amp; Billing Note Rules</div>
+          </div>
+          <div class="ts-table-wrap">
+            <table class="inquiry-table" id="projects-inquiry-table">
+              <thead>
+                <tr>
+                  <th>Project #</th>
+                  <th>Project Name</th>
+                  <th>Client</th>
+                  <th>Project Manager</th>
+                  <th>Phase</th>
+                  <th>Status</th>
+                  <th>Notes Required</th>
+                </tr>
+              </thead>
+              <tbody id="projects-inquiry-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REPORTS > TIMESHEET STATUS INQUIRY -->
+    <section id="view-compliance" class="view-panel" aria-label="Timesheet Status Inquiry">
+      <div class="inquiry-container">
+        <div class="inquiry-summary-bar" id="compliance-summary-bar"></div>
+        <div class="grid-card">
+          <div class="grid-card-header">
+            <div class="grid-card-title">Firm Timesheet Compliance — Period Ending 12/20/2026</div>
+          </div>
+          <div class="ts-table-wrap">
+            <table class="inquiry-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Supervisor</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Hours Logged</th>
+                  <th>Last Activity</th>
+                </tr>
+              </thead>
+              <tbody id="compliance-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== Floating Non-Clipping Searchable Picker ======================== -->
+  <div id="picker-portal" class="picker-portal" role="listbox" aria-label="Selection list">
+    <div class="picker-search-wrap">
+      <input type="text" id="picker-search-input" class="picker-search-input" placeholder="Type to filter..." autocomplete="off" />
+    </div>
+    <div id="picker-options" class="picker-options"></div>
+  </div>
+
+  <!-- ======================== Modal 1: Notes Required Enforcement ======================== -->
+  <div id="modal-notes-required" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-notes-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-notes-title">Notes Required</h3>
+      </div>
+      <div class="modal-body">
+        <p>This project phase requires billing notes for all time entries. Enter notes below to keep your hours, or cancel to clear the entry.</p>
+        <div class="modal-meta-box" id="modal-notes-meta"></div>
+        <label for="modal-notes-input" style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Timesheet Note <span class="req-star">*</span></label>
+        <textarea id="modal-notes-input" class="modal-textarea" placeholder="Describe work completed for client billing..."></textarea>
+        <div id="modal-notes-error" class="modal-error">Please enter a note before saving, or click Cancel &amp; Clear Hours.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-notes-cancel" class="btn btn-danger-outline">Cancel &amp; Clear Hours</button>
+        <button type="button" id="modal-notes-save" class="btn btn-primary">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== Modal 2: Ajera Alert / Validation / Work Hold ======================== -->
+  <div id="modal-alert" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-alert-title">
+    <div class="modal-dialog">
+      <div class="modal-header warning-header" id="modal-alert-header">
+        <h3 id="modal-alert-title">Ajera Validation</h3>
+        <button type="button" class="modal-close" id="modal-alert-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-alert-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modal-alert-ok" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== Modal 3: Click to Certify & Submit ======================== -->
+  <div id="modal-certify" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-certify-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-certify-title">Submit &amp; Certify Timesheet</h3>
+        <button type="button" class="modal-close" id="modal-certify-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-box" id="modal-certify-summary"></div>
+        <div id="modal-certify-warning" style="display:none; background:#fff4db; border:1px solid #f0cf85; color:#8a5300; padding:8px 10px; border-radius:3px; margin-bottom:10px; font-size:12px;"></div>
+        <label class="modal-checkbox-row">
+          <input type="checkbox" id="certify-checkbox" style="margin-top:2px;" />
+          <span id="certify-text"></span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-certify-cancel" class="btn">Cancel</button>
+        <button type="button" id="modal-certify-accept" class="btn btn-success" disabled>Accept &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== Modal 4: New Timesheet (Deltek Predict Style) ======================== -->
+  <div id="modal-new-ts" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-new-ts-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-new-ts-title">New Timesheet</h3>
+        <button type="button" class="modal-close" id="modal-new-ts-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-field" style="margin-bottom:12px;">
+          <label for="new-ts-end-date">Timesheet Ending Date (Sunday)</label>
+          <input type="date" id="new-ts-end-date" class="detail-input" style="text-align:left;" value="2026-12-27" />
+        </div>
+        <label class="modal-checkbox-row">
+          <input type="checkbox" id="new-ts-include-recent" checked />
+          <span><strong>Include recent projects</strong> &mdash; Pre-fill project/phase lines from your last timesheet (0.00 hours)</span>
+        </label>
+        <label class="modal-checkbox-row">
+          <input type="checkbox" id="new-ts-include-scheduled" />
+          <span><strong>Include scheduled projects</strong> &mdash; Add projects where you have scheduled resource hours</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-new-ts-cancel" class="btn">Cancel</button>
+        <button type="button" id="modal-new-ts-ok" class="btn btn-primary">Create Timesheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

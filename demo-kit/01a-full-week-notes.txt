@@ -1,0 +1,30 @@
+MY WEEK NOTES - Dec 14-18 (Jordan)
+=========================================
+(rough scratchpad - need to clean up for Ajera before 5pm!)
+
+MON 12/14
+- 8:00-8:30 weekly Monday resource call (admin)
+- spent the morning (about 3.5 hrs) on the Crestview public works yard grading. fought with Civil 3D corridors forever and fixed Marcus's messy contour labels on sheet C2.2
+- afternoon: 3 hrs on Oakridge medical clinic CDs - structural review of roof steel framing over the MRI room, replied to MEP guy's annoying email about curb loads
+- quick 1 hr call with Port of Bayside contractor on Harborview ped bridge (CA) about steel shop drawing resubmittal
+
+TUE 12/15
+- 4.5 hrs back on Crestview yard - structural foundation calcs for the salt storage shed, coordinated footing depths w/ geotech report
+- 2 hrs on Riverfront mixed-use: reviewed survey crew's topo & utility base map, caught a busted invert elevation on sanitary MH-4 and sent markup back to Travis
+- tried to log 1.5 hrs for Riverfront construction staking prep (staked curb line email w/ GC) -- NOTE: check if staking phase is even open yet??
+
+WED 12/16
+- all morning (4 hrs) on Oakridge clinic CDs - redlined lateral shear wall details & updated Revit structural schedules
+- 2.5 hrs on Hwy 99 widening drainage/stormwater calcs (DOT culvert sizing)
+- 1.5 hrs working on that Westside Fire Station #4 RFP proposal (wrote the civil/structural approach section)
+
+THU 12/17
+- 3 hrs Crestview yard permitting & stormwater narrative (no notes needed on that phase I think?)
+- 3.5 hrs Harborview ped bridge CA - site visit in the pouring rain, waited 30 min for GC to unlock gate, inspected north abutment rebar & anchor bolts before pour
+- 1.5 hrs general admin / project invoicing review w/ Scott
+
+FRI 12/18
+- 2.5 hrs Oakridge clinic CDs - QA/QC check on structural sheets S2.1-S2.4 before Monday issue
+- 2 hrs Hwy 99 ROW & boundary survey coordination w/ Travis on Parcel 14 legal exhibit
+- 1 hr PE licensure webinar (seismic diaphragm updates)
+- (still short a couple hours? maybe 2.5 hrs on Crestview grading Friday afternoon after lunch - finished detention pond outlet detail)
