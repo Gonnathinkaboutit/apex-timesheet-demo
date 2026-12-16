@@ -1,6 +1,6 @@
 /**
- * Deltek Ajera Browser Timesheet Engine
- * Authentic Ajera 10 browser behaviors: Direct/Overhead grids, Hours Detail panel,
+ * Apex Browser Timesheet Engine
+ * Authentic Apex 10 browser behaviors: Direct/Overhead grids, Hours Detail panel,
  * searchable non-clipping pickers, Work Hold/Closed guards, Notes Required popup,
  * Save/localStorage persistence, Click to Certify submission, CSV export.
  */
@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "ajera_demo_state_v2";
+  const STORAGE_KEY = "apex_demo_state_v2";
   const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   let state = {
@@ -82,15 +82,15 @@
 
   function getEmployee(empId) {
     return (
-      window.AJERA_DATA.employees.find((e) => e.id === empId) ||
-      window.AJERA_DATA.employees[0]
+      window.APEX_DATA.employees.find((e) => e.id === empId) ||
+      window.APEX_DATA.employees[0]
     );
   }
 
   function resolveEmployeeParam(raw) {
     if (!raw) return null;
     const q = String(raw).trim().toLowerCase();
-    const match = window.AJERA_DATA.employees.find(
+    const match = window.APEX_DATA.employees.find(
       (e) =>
         e.id.toLowerCase() === q ||
         e.id.toLowerCase() === `emp-${q}` ||
@@ -102,7 +102,7 @@
   function getEmployeeTimesheets(empId = state.currentEmployeeId) {
     if (!state.timesheetsByEmployee[empId] || state.timesheetsByEmployee[empId].length === 0) {
       state.timesheetsByEmployee[empId] =
-        window.AJERA_DATA.buildInitialTimesheetsForEmployee(empId);
+        window.APEX_DATA.buildInitialTimesheetsForEmployee(empId);
     }
     return state.timesheetsByEmployee[empId];
   }
@@ -122,7 +122,7 @@
   }
 
   function getProject(projectId) {
-    return window.AJERA_DATA.projects.find((p) => p.id === projectId) || null;
+    return window.APEX_DATA.projects.find((p) => p.id === projectId) || null;
   }
 
   function getPhase(projectId, phaseId) {
@@ -132,11 +132,11 @@
   }
 
   function getActivity(activityId) {
-    return window.AJERA_DATA.activities.find((a) => a.id === activityId) || null;
+    return window.APEX_DATA.activities.find((a) => a.id === activityId) || null;
   }
 
   function getOverhead(overheadId) {
-    return window.AJERA_DATA.overheadTypes.find((o) => o.id === overheadId) || null;
+    return window.APEX_DATA.overheadTypes.find((o) => o.id === overheadId) || null;
   }
 
   function getActiveTimesheet() {
@@ -239,12 +239,12 @@
           state.currentEmployeeId = parsed.currentEmployeeId || "emp-jordan";
           state.lastSavedAt = parsed.lastSavedAt || "Saved";
           // Ensure every employee has initialized timesheets
-          window.AJERA_DATA.employees.forEach((e) => getEmployeeTimesheets(e.id));
+          window.APEX_DATA.employees.forEach((e) => getEmployeeTimesheets(e.id));
           return;
         }
       }
     } catch (err) {
-      console.warn("Could not restore saved Ajera state:", err);
+      console.warn("Could not restore saved Apex state:", err);
     }
     resetAllData(false);
   }
@@ -356,10 +356,10 @@
   }
 
   function resetAllData(notify = true, keepEmployeeId = "emp-jordan") {
-    state.timesheetsByEmployee = window.AJERA_DATA.buildInitialTimesheetsByEmployee();
+    state.timesheetsByEmployee = window.APEX_DATA.buildInitialTimesheetsByEmployee();
     state.currentEmployeeId = keepEmployeeId;
     state.activeTimesheetIdByEmployee = {};
-    window.AJERA_DATA.employees.forEach((e) => {
+    window.APEX_DATA.employees.forEach((e) => {
       state.activeTimesheetIdByEmployee[e.id] = state.timesheetsByEmployee[e.id][0].id;
     });
     state.activeCell = null;
@@ -412,7 +412,7 @@
 
     const switchList = document.getElementById("employee-switch-list");
     switchList.innerHTML = "";
-    window.AJERA_DATA.employees.forEach((e) => {
+    window.APEX_DATA.employees.forEach((e) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "user-dropdown-item" + (e.id === emp.id ? " active-emp" : "");
@@ -567,7 +567,7 @@
     // Employee Totals Strip
     document.getElementById("totals-employee-name").textContent = `${emp.name}, ${emp.credentials}`;
     document.getElementById("totals-employee-sub").textContent =
-      `${emp.title} • Supervisor: ${emp.supervisor} • Target: ${formatHours(window.AJERA_DATA.company.weeklyTargetHours)} hrs/wk`;
+      `${emp.title} • Supervisor: ${emp.supervisor} • Target: ${formatHours(window.APEX_DATA.company.weeklyTargetHours)} hrs/wk`;
 
     updateTotalsKPIs(totals);
 
@@ -595,8 +595,8 @@
 
     const grandEl = document.getElementById("kpi-grand-total");
     grandEl.textContent = formatHours(totals.grandTotal);
-    grandEl.classList.toggle("target-met", totals.grandTotal >= window.AJERA_DATA.company.weeklyTargetHours);
-    grandEl.classList.toggle("target-short", totals.grandTotal < window.AJERA_DATA.company.weeklyTargetHours);
+    grandEl.classList.toggle("target-met", totals.grandTotal >= window.APEX_DATA.company.weeklyTargetHours);
+    grandEl.classList.toggle("target-short", totals.grandTotal < window.APEX_DATA.company.weeklyTargetHours);
   }
 
   function renderTableHeaders(weekDates) {
@@ -648,7 +648,7 @@
       const btnProj = document.createElement("button");
       btnProj.type = "button";
       btnProj.id = `row-${rowIdx}-project`;
-      btnProj.className = "ajera-picker-btn" + (proj ? "" : " placeholder");
+      btnProj.className = "apex-picker-btn" + (proj ? "" : " placeholder");
       btnProj.disabled = locked;
       btnProj.setAttribute("aria-label", `Row ${rowIdx + 1} Project`);
       btnProj.innerHTML = `
@@ -667,7 +667,7 @@
       const btnPhase = document.createElement("button");
       btnPhase.type = "button";
       btnPhase.id = `row-${rowIdx}-phase`;
-      btnPhase.className = "ajera-picker-btn" + (phase ? "" : " placeholder");
+      btnPhase.className = "apex-picker-btn" + (phase ? "" : " placeholder");
       btnPhase.disabled = locked;
       btnPhase.setAttribute("aria-label", `Row ${rowIdx + 1} Phase`);
       const reqDot = phase && phase.requireNotes
@@ -694,7 +694,7 @@
       const btnAct = document.createElement("button");
       btnAct.type = "button";
       btnAct.id = `row-${rowIdx}-activity`;
-      btnAct.className = "ajera-picker-btn" + (act ? "" : " placeholder");
+      btnAct.className = "apex-picker-btn" + (act ? "" : " placeholder");
       btnAct.disabled = locked;
       btnAct.setAttribute("aria-label", `Row ${rowIdx + 1} Activity`);
       btnAct.innerHTML = `
@@ -782,7 +782,7 @@
           input.value = totalNow > 0 ? formatHours(totalNow) : "";
           updateCellVisualFlags(td, cell, phase);
 
-          // Authentic Ajera Notes Required check!
+          // Authentic Apex Notes Required check!
           // Don't interrupt if user clicked into the Hours Detail panel below to type the note.
           const related = evt.relatedTarget;
           const goingToDetail =
@@ -1174,7 +1174,7 @@
 
     // Populate employee types once
     if (empTypeEl.options.length === 0) {
-      window.AJERA_DATA.employeeTypes.forEach((t) => {
+      window.APEX_DATA.employeeTypes.forEach((t) => {
         const opt = document.createElement("option");
         opt.value = t;
         opt.textContent = t;
@@ -1191,7 +1191,7 @@
     regEl.disabled = locked;
     otEl.disabled = locked;
     empTypeEl.disabled = locked;
-    // Authentic Ajera rule: Notes remain editable even after Submit (until Approved)
+    // Authentic Apex rule: Notes remain editable even after Submit (until Approved)
     notesEl.disabled = ts.status === "Approved";
 
     const total = (Number(ctx.cell.reg) || 0) + (Number(ctx.cell.ot) || 0);
@@ -1226,7 +1226,7 @@
 
     let options = [];
     if (field === "project") {
-      options = window.AJERA_DATA.projects.map((p) => ({
+      options = window.APEX_DATA.projects.map((p) => ({
         value: p.id,
         title: `${p.code} — ${p.name}`,
         sub: `${p.client} • ${p.discipline} (PM: ${p.pm})`,
@@ -1254,7 +1254,7 @@
         };
       });
     } else if (field === "activity") {
-      options = window.AJERA_DATA.activities.map((a) => ({
+      options = window.APEX_DATA.activities.map((a) => ({
         value: a.id,
         title: a.name,
         sub: `Code: ${a.code}`,
@@ -1363,7 +1363,7 @@
         row.projectId = opt.value;
         row.phaseId = ""; // Clear phase when project changes
       }
-      // Auto-append a fresh blank row if the bottom row now has a Project selected (like real Ajera)
+      // Auto-append a fresh blank row if the bottom row now has a Project selected (like real Apex)
       const lastRow = ts.projectRows[ts.projectRows.length - 1];
       if (lastRow && lastRow.projectId) {
         ts.projectRows.push(createBlankProjectRow());
@@ -1490,16 +1490,16 @@
     `;
 
     const warnEl = document.getElementById("modal-certify-warning");
-    if (totals.grandTotal < window.AJERA_DATA.company.weeklyTargetHours) {
+    if (totals.grandTotal < window.APEX_DATA.company.weeklyTargetHours) {
       warnEl.style.display = "block";
       warnEl.textContent = `Heads up: Total hours (${formatHours(totals.grandTotal)}) are below the standard ${formatHours(
-        window.AJERA_DATA.company.weeklyTargetHours
+        window.APEX_DATA.company.weeklyTargetHours
       )} hr weekly target. You may still submit if this is intentional.`;
     } else {
       warnEl.style.display = "none";
     }
 
-    document.getElementById("certify-text").textContent = window.AJERA_DATA.company.certificationText;
+    document.getElementById("certify-text").textContent = window.APEX_DATA.company.certificationText;
     const cb = document.getElementById("certify-checkbox");
     cb.checked = false;
     document.getElementById("modal-certify-accept").disabled = true;
@@ -1512,7 +1512,7 @@
     const tbody = document.getElementById("projects-inquiry-tbody");
     tbody.innerHTML = "";
 
-    window.AJERA_DATA.projects.forEach((p) => {
+    window.APEX_DATA.projects.forEach((p) => {
       p.phases.forEach((ph) => {
         const tr = document.createElement("tr");
         let statusCls = "status-approved";
@@ -1527,7 +1527,7 @@
           <td>${p.pm}</td>
           <td>${ph.name}</td>
           <td><span class="status-badge ${statusCls}">${ph.status}</span></td>
-          <td>${ph.requireNotes ? '<strong style="color:var(--deltek-blue);">Required</strong>' : "Optional"}</td>
+          <td>${ph.requireNotes ? '<strong style="color:var(--apex-blue);">Required</strong>' : "Optional"}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1535,8 +1535,8 @@
   }
 
   function renderComplianceInquiry() {
-    const rows = window.AJERA_DATA.firmCompliance.map((r) => {
-      const matchedEmp = window.AJERA_DATA.employees.find((e) => r.name.startsWith(e.name));
+    const rows = window.APEX_DATA.firmCompliance.map((r) => {
+      const matchedEmp = window.APEX_DATA.employees.find((e) => r.name.startsWith(e.name));
       if (matchedEmp) {
         const list = getEmployeeTimesheets(matchedEmp.id);
         const curTs = list.find((t) => t.endDate === "2026-12-20") || list[0];
@@ -1600,9 +1600,9 @@
       .join("");
   }
 
-  /* ======================== Ajera CSV Export ======================== */
+  /* ======================== Apex CSV Export ======================== */
 
-  function exportAjeraCsv() {
+  function exportApexCsv() {
     const ts = getActiveTimesheet();
     if (!ts) return;
     const emp = getEmployee(state.currentEmployeeId);
@@ -1665,10 +1665,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ajera-time-import-${ts.endDate}.csv`;
+    a.download = `apex-time-import-${ts.endDate}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`Exported Ajera Time Import CSV (${ts.endDate}).`, "success");
+    showToast(`Exported Apex Time Import CSV (${ts.endDate}).`, "success");
   }
 
   /* ======================== Event Wiring ======================== */
@@ -1709,7 +1709,7 @@
 
     document.getElementById("btn-export-csv-menu").addEventListener("click", () => {
       closeUserDropdown();
-      exportAjeraCsv();
+      exportApexCsv();
     });
 
     document.getElementById("btn-reset-current-week").addEventListener("click", () => {
@@ -1724,7 +1724,7 @@
 
     // Global click closes picker & user menu
     document.addEventListener("click", (e) => {
-      if (!e.target.closest("#picker-portal") && !e.target.closest(".ajera-picker-btn")) {
+      if (!e.target.closest("#picker-portal") && !e.target.closest(".apex-picker-btn")) {
         closePicker();
       }
       if (!e.target.closest(".user-menu-wrapper")) {
@@ -1914,7 +1914,7 @@
 
     document.getElementById("modal-notes-cancel").addEventListener("click", () => {
       if (!pendingNotesContext) return;
-      // Authentic Ajera behavior: canceling required notes clears the hours entered
+      // Authentic Apex behavior: canceling required notes clears the hours entered
       pendingNotesContext.cell.reg = 0;
       pendingNotesContext.cell.ot = 0;
       pendingNotesContext.cell.note = "";
@@ -2015,7 +2015,7 @@
         submittedAt: null,
         approvedBy: null,
         projectRows,
-        overheadRows: window.AJERA_DATA.overheadTypes.map((oh) => ({
+        overheadRows: window.APEX_DATA.overheadTypes.map((oh) => ({
           id: "row-" + oh.id + "-" + Date.now(),
           overheadId: oh.id,
           cells: Array.from({ length: 7 }, () => ({ reg: 0, ot: 0, note: "", employeeType: "" })),

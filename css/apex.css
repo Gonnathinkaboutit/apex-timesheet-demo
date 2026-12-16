@@ -1,18 +1,18 @@
 /* ==========================================================================
-   Deltek Ajera — Browser Timesheets UI Stylesheet
-   Authentic enterprise ERP aesthetic: crisp tables, Deltek navy & steel blue,
+   Apex — Browser Timesheets UI Stylesheet
+   Authentic enterprise ERP aesthetic: crisp tables, Apex navy & steel blue,
    tabular numerals, zero decorative clutter.
    ========================================================================== */
 
 :root {
-  /* Deltek Ajera Palette */
-  --deltek-navy: #0c2d48;
-  --deltek-navy-dark: #071e32;
-  --deltek-blue: #0066a1;
-  --deltek-blue-hover: #005282;
-  --deltek-blue-light: #e7f3fa;
-  --deltek-blue-tint: #f2f8fc;
-  --deltek-teal: #008299;
+  /* Apex Palette */
+  --apex-navy: #0c2d48;
+  --apex-navy-dark: #071e32;
+  --apex-blue: #0066a1;
+  --apex-blue-hover: #005282;
+  --apex-blue-light: #e7f3fa;
+  --apex-blue-tint: #f2f8fc;
+  --apex-teal: #008299;
 
   /* Neutrals */
   --bg-app: #edf1f5;
@@ -55,7 +55,7 @@
   --warning: #b45309;
   --success: #1b7a43;
 
-  --active-cell-ring: #c62828; /* Signature Ajera active cell highlight */
+  --active-cell-ring: #c62828; /* Signature Apex active cell highlight */
   --shadow-sm: 0 1px 2px rgba(12, 45, 72, 0.07);
   --shadow-md: 0 6px 18px rgba(12, 45, 72, 0.14);
   --shadow-lg: 0 14px 36px rgba(12, 45, 72, 0.22);
@@ -81,15 +81,15 @@ html, body {
 
 /* ======================== Top Application Header ======================== */
 
-.ajera-topbar {
+.apex-topbar {
   height: 44px;
-  background: var(--deltek-navy);
+  background: var(--apex-navy);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 14px 0 10px;
-  border-bottom: 2px solid var(--deltek-blue);
+  border-bottom: 2px solid var(--apex-blue);
   user-select: none;
   position: relative;
   z-index: 40;
@@ -128,14 +128,14 @@ html, body {
   border-right: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.brand-deltek {
+.brand-apex {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #ffffff;
 }
 
-.brand-ajera {
+.brand-product {
   font-size: 15px;
   font-weight: 400;
   color: #7cc6ee;
@@ -195,7 +195,7 @@ html, body {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--deltek-blue);
+  background: var(--apex-blue);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff;
   font-size: 11px;
@@ -274,14 +274,14 @@ html, body {
 }
 
 .user-dropdown-item:hover {
-  background: var(--deltek-blue-tint);
-  color: var(--deltek-blue);
+  background: var(--apex-blue-tint);
+  color: var(--apex-blue);
 }
 
 .user-dropdown-item.active-emp {
   font-weight: 600;
-  color: var(--deltek-blue);
-  background: var(--deltek-blue-light);
+  color: var(--apex-blue);
+  background: var(--apex-blue-light);
 }
 
 .user-dropdown-item.danger-action {
@@ -308,7 +308,7 @@ html, body {
   left: 0;
   bottom: 0;
   width: 248px;
-  background: var(--deltek-navy-dark);
+  background: var(--apex-navy-dark);
   color: #d6e4f0;
   z-index: 90;
   transform: translateX(-100%);
@@ -390,7 +390,7 @@ html, body {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   letter-spacing: -0.01em;
 }
 
@@ -452,14 +452,14 @@ html, body {
 }
 
 .btn-primary {
-  background: var(--deltek-blue);
-  border-color: var(--deltek-blue);
+  background: var(--apex-blue);
+  border-color: var(--apex-blue);
   color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--deltek-blue-hover);
-  border-color: var(--deltek-blue-hover);
+  background: var(--apex-blue-hover);
+  border-color: var(--apex-blue-hover);
 }
 
 .btn-success {
@@ -541,7 +541,7 @@ html, body {
 
 /* ======================== Main Workspace Split ======================== */
 
-.ajera-workspace {
+.apex-workspace {
   display: flex;
   height: calc(100vh - 90px);
   min-height: 540px;
@@ -584,7 +584,7 @@ html, body {
   margin: 0;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -619,7 +619,7 @@ html, body {
 }
 
 .filter-tab.active {
-  background: var(--deltek-blue);
+  background: var(--apex-blue);
   color: #ffffff;
 }
 
@@ -637,12 +637,12 @@ html, body {
 }
 
 .ts-list-item:hover {
-  background: var(--deltek-blue-tint);
+  background: var(--apex-blue-tint);
 }
 
 .ts-list-item.selected {
-  background: var(--deltek-blue-light);
-  border-left-color: var(--deltek-blue);
+  background: var(--apex-blue-light);
+  border-left-color: var(--apex-blue);
 }
 
 .ts-list-row-top {
@@ -655,7 +655,7 @@ html, body {
 .ts-list-ending {
   font-weight: 700;
   font-size: 12.5px;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
 }
 
 .ts-list-meta {
@@ -680,7 +680,7 @@ html, body {
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--deltek-blue);
+  color: var(--apex-blue);
   cursor: pointer;
 }
 
@@ -725,7 +725,7 @@ html, body {
 .totals-employee {
   font-size: 13px;
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
 }
 
 .totals-sub {
@@ -762,7 +762,7 @@ html, body {
 
 .kpi-value.grand-total {
   font-size: 16px;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
 }
 
 .kpi-value.target-met {
@@ -823,7 +823,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -902,7 +902,7 @@ html, body {
 .day-hdr-name {
   display: block;
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   font-size: 11px;
 }
 
@@ -943,14 +943,14 @@ html, body {
 
 .ts-table td.total-cell {
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
 }
 
 .ts-table tfoot td {
   background: #edf3f8;
   border-top: 1px solid var(--border-strong);
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   height: 30px;
   padding: 0 7px;
   font-variant-numeric: tabular-nums;
@@ -1010,7 +1010,7 @@ td.day-cell.missing-note {
   box-shadow: inset 0 0 0 1.5px #d9534f;
 }
 
-/* Small note triangle in top-right corner of cell (classic Excel/Ajera cue) */
+/* Small note triangle in top-right corner of cell (classic Excel/Apex cue) */
 .note-flag {
   position: absolute;
   top: 0;
@@ -1019,7 +1019,7 @@ td.day-cell.missing-note {
   height: 0;
   border-style: solid;
   border-width: 0 9px 9px 0;
-  border-color: transparent var(--deltek-blue) transparent transparent;
+  border-color: transparent var(--apex-blue) transparent transparent;
   pointer-events: none;
 }
 
@@ -1033,7 +1033,7 @@ td.day-cell.missing-note {
   left: 3px;
   font-size: 10px;
   font-weight: 800;
-  color: var(--deltek-teal);
+  color: var(--apex-teal);
   pointer-events: none;
 }
 
@@ -1062,9 +1062,9 @@ td.day-cell.missing-note {
   cursor: default;
 }
 
-/* ---- Searchable Ajera Comboboxes (non-clipping portal dropdown) ---- */
+/* ---- Searchable Apex Comboboxes (non-clipping portal dropdown) ---- */
 
-.ajera-picker-btn {
+.apex-picker-btn {
   width: 100%;
   height: 100%;
   border: none;
@@ -1084,21 +1084,21 @@ td.day-cell.missing-note {
   gap: 5px;
 }
 
-.ajera-picker-btn:hover:not(:disabled) {
-  background: var(--deltek-blue-tint);
+.apex-picker-btn:hover:not(:disabled) {
+  background: var(--apex-blue-tint);
 }
 
-.ajera-picker-btn:disabled {
+.apex-picker-btn:disabled {
   color: var(--text-muted);
   cursor: default;
 }
 
-.ajera-picker-btn.placeholder {
+.apex-picker-btn.placeholder {
   color: #8c9bab;
   font-style: italic;
 }
 
-.ajera-picker-btn > span:not(.picker-icon):not(.req-note-dot) {
+.apex-picker-btn > span:not(.picker-icon):not(.req-note-dot) {
   min-width: 0;
   flex: 1;
   overflow: hidden;
@@ -1106,7 +1106,7 @@ td.day-cell.missing-note {
   white-space: nowrap;
 }
 
-.ajera-picker-btn .picker-icon {
+.apex-picker-btn .picker-icon {
   position: absolute;
   right: 6px;
   top: 50%;
@@ -1121,7 +1121,7 @@ td.day-cell.missing-note {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--deltek-blue);
+  background: var(--apex-blue);
   flex-shrink: 0;
 }
 
@@ -1130,7 +1130,7 @@ td.day-cell.missing-note {
   position: fixed;
   z-index: 999;
   background: var(--bg-surface);
-  border: 1px solid var(--deltek-blue);
+  border: 1px solid var(--apex-blue);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
   min-width: 280px;
@@ -1162,7 +1162,7 @@ td.day-cell.missing-note {
 }
 
 .picker-search-input:focus {
-  border-color: var(--deltek-blue);
+  border-color: var(--apex-blue);
   box-shadow: 0 0 0 2px rgba(0, 102, 161, 0.16);
 }
 
@@ -1190,7 +1190,7 @@ td.day-cell.missing-note {
 
 .picker-option:hover,
 .picker-option.highlighted {
-  background: var(--deltek-blue-light);
+  background: var(--apex-blue-light);
 }
 
 .picker-option-main {
@@ -1201,7 +1201,7 @@ td.day-cell.missing-note {
 
 .picker-option-title {
   font-weight: 600;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
 }
 
 .picker-option-sub {
@@ -1220,7 +1220,7 @@ td.day-cell.missing-note {
 
 .picker-tag.notes-req {
   background: #e7f3fa;
-  color: var(--deltek-blue);
+  color: var(--apex-blue);
 }
 
 .picker-tag.hold {
@@ -1269,7 +1269,7 @@ td.day-cell.missing-note {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1280,7 +1280,7 @@ td.day-cell.missing-note {
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
-  color: var(--deltek-blue);
+  color: var(--apex-blue);
 }
 
 .hours-detail-body {
@@ -1343,7 +1343,7 @@ td.day-cell.missing-note {
 .detail-input:focus,
 .detail-select:focus,
 .detail-textarea:focus {
-  border-color: var(--deltek-blue);
+  border-color: var(--apex-blue);
   box-shadow: 0 0 0 2px rgba(0, 102, 161, 0.14);
 }
 
@@ -1396,7 +1396,7 @@ td.day-cell.missing-note {
 .inquiry-stat-val {
   font-size: 20px;
   font-weight: 700;
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
 }
@@ -1411,7 +1411,7 @@ td.day-cell.missing-note {
 
 .inquiry-table th {
   background: var(--bg-header);
-  color: var(--deltek-navy);
+  color: var(--apex-navy);
   font-weight: 700;
   text-align: left;
   padding: 8px 10px;
@@ -1427,7 +1427,7 @@ td.day-cell.missing-note {
 }
 
 .inquiry-table tr:hover td {
-  background: var(--deltek-blue-tint);
+  background: var(--apex-blue-tint);
 }
 
 /* ======================== Modals ======================== */
@@ -1464,7 +1464,7 @@ td.day-cell.missing-note {
 }
 
 .modal-header {
-  background: var(--deltek-navy);
+  background: var(--apex-navy);
   color: #ffffff;
   padding: 11px 16px;
   display: flex;
@@ -1527,7 +1527,7 @@ td.day-cell.missing-note {
 }
 
 .modal-textarea:focus {
-  border-color: var(--deltek-blue);
+  border-color: var(--apex-blue);
   box-shadow: 0 0 0 2px rgba(0, 102, 161, 0.18);
 }
 
@@ -1575,7 +1575,7 @@ td.day-cell.missing-note {
 }
 
 .toast {
-  background: var(--deltek-navy);
+  background: var(--apex-navy);
   color: #ffffff;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
@@ -1613,7 +1613,7 @@ td.day-cell.missing-note {
 /* ======================== Print View ======================== */
 
 @media print {
-  .ajera-topbar,
+  .apex-topbar,
   .task-toolbar,
   .left-pane,
   .hours-detail-panel,
@@ -1621,7 +1621,7 @@ td.day-cell.missing-note {
   #add-project-row-btn {
     display: none !important;
   }
-  .ajera-workspace {
+  .apex-workspace {
     height: auto;
     overflow: visible;
   }

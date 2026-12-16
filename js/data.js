@@ -1,9 +1,9 @@
 /**
- * Deltek Ajera Browser Timesheet — Realistic A&E + Land Surveying Dataset
+ * Apex Browser Timesheet — Realistic A&E + Land Surveying Dataset
  * Firm: Summit Design & Survey Group
  */
 
-window.AJERA_DATA = {
+window.APEX_DATA = {
   company: {
     name: "Summit Design & Survey Group",
     requireCertification: true,
